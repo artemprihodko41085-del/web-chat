@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebChat - Общайтесь в реальном времени</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💬 WebChat</h1>
+            <div class="status" id="status">Подключение...</div>
+        </header>
+
+        <div class="login-screen" id="loginScreen">
+            <div class="login-form">
+                <h2>Войдите в чат</h2>
+                <input type="text" id="usernameInput" placeholder="Введите ваше имя" maxlength="20">
+                <select id="roomSelect">
+                    {% for room in rooms %}
+                    <option value="{{ room }}">{{ room }}</option>
+                    {% endfor %}
+                </select>
+                <button onclick="joinChat()">Войти в чат</button>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chatContainer" style="display: none;">
+            <div class="sidebar">
+                <div class="room-info">
+                    <h3 id="currentRoom">Общий чат</h3>
+                    <div class="online-count">
+                        👥 <span id="usersCount">0</span> онлайн
+                    </div>
+                </div>
+                <div class="active-users" id="activeUsers">
+                    <!-- Список активных пользователей будет здесь -->
+                </div>
+            </div>
+
+            <div class="chat-main">
+                <div class="messages-container">
+                    <div class="messages" id="messages">
+                        <!-- Сообщения будут здесь -->
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator"></div>
+
+                <div class="message-input-container">
+                    <input type="text" id="messageInput" placeholder="Введите сообщение..." disabled>
+                    <button id="sendButton" onclick="sendMessage()" disabled>Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
